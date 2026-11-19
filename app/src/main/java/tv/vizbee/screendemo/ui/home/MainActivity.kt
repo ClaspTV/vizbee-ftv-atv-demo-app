@@ -5,13 +5,10 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
-import tv.vizbee.screendemo.CastUtil.Companion.handleIntentByCastReceiver
 import tv.vizbee.screendemo.databinding.ActivityMainBinding
 import tv.vizbee.screendemo.model.video.Video
 import tv.vizbee.screendemo.model.video.VideoCatalog
 import tv.vizbee.screendemo.ui.video.ExoPlayerActivity
-import tv.vizbee.screendemo.vizbee.VizbeeWrapper.Companion.vizbeeAppLifecycleAdapter
-import tv.vizbee.screendemo.vizbee.applifecycle.AppReadyModel
 
 class MainActivity : FragmentActivity() {
     companion object {
@@ -19,23 +16,13 @@ class MainActivity : FragmentActivity() {
     }
 
     private lateinit var binding: ActivityMainBinding
-    private var appReadyModel: AppReadyModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Let Vizbee know that the app is ready and set the app ready model
 
-        // ---------------------------
-        // [BEGIN] Vizbee Integration
-        // ---------------------------
-        appReadyModel = AppReadyModel(this)
-        applicationContext.vizbeeAppLifecycleAdapter?.setAppReady(appReadyModel!!)
-        // ---------------------------
-        // [END] Vizbee Integration
-        // ---------------------------
 
         setListeners()
     }
@@ -61,30 +48,12 @@ class MainActivity : FragmentActivity() {
     override fun onStart() {
         super.onStart()
 
-        // ---------------------------
-        // [BEGIN] Vizbee Integration
-        // ---------------------------
-        if (handleIntentByCastReceiver(intent)) {
-            return
-        }
-        // ---------------------------
-        // [END] Vizbee Integration
-        // ---------------------------
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         Log.i(TAG, "onNewIntent")
 
-        // ---------------------------
-        // [BEGIN] Vizbee Integration
-        // ---------------------------
-        if (handleIntentByCastReceiver(intent)) {
-            return
-        }
-        // ---------------------------
-        // [END] Vizbee Integration
-        // ---------------------------
 
         setIntent(intent)
     }
@@ -169,13 +138,5 @@ class MainActivity : FragmentActivity() {
 
         // Clear app ready model
 
-        // ---------------------------
-        // [BEGIN] Vizbee Integration
-        // ---------------------------
-        applicationContext.vizbeeAppLifecycleAdapter?.clearAppReady()
-        appReadyModel = null
-        // ---------------------------
-        // [END] Vizbee Integration
-        // ---------------------------
     }
 }

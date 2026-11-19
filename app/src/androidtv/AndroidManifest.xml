@@ -23,27 +23,9 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
 
-            <!-- [BEGIN] Vizbee Integration -->
-            <!-- To launch the app -->
-            <intent-filter>
-                <action android:name="com.google.android.gms.cast.tv.action.LAUNCH" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-
-            <!-- To start the video -->
-            <intent-filter>
-                <action android:name="com.google.android.gms.cast.tv.action.LOAD" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- [END] Vizbee Integration -->
 
         </activity>
 
-        <!-- [BEGIN] Vizbee Integration -->
-        <meta-data
-            android:name="com.google.android.gms.cast.tv.RECEIVER_OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="tv.vizbee.screendemo.MyAppReceiverOptionsProvider" />
-        <!-- [END] Vizbee Integration -->
 
     </application>
 

@@ -85,20 +85,6 @@ dependencies {
     implementation "com.google.android.exoplayer:extension-mediasession:2.19.1"
     implementation 'com.google.ads.interactivemedia.v3:interactivemedia:3.35.0'
 
-    // --------------------------
-    // [BEGIN] Vizbee Integration
-    // --------------------------
-
-    // Vizbee - Fire TV SDK
-    firetvImplementation 'tv.vizbee:firetv-receiver-sdk:4.3.5'
-    // Vizbee - Android TV SDK
-    androidtvImplementation 'tv.vizbee:androidtv-receiver-sdk:4.2.7'
-    // Vizbee - Receiver HomeSSO SDK
-    implementation "tv.vizbee:receiver-homesso-sdk:1.0.9"
-
-    // --------------------------
-    // [END] Vizbee Integration
-    // --------------------------
 
     testImplementation "junit:junit:4.13.2"
 

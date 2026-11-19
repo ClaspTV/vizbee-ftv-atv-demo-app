@@ -11,11 +11,6 @@
     <application
         android:usesCleartextTraffic="true">
 
-        <!-- [BEGIN] Vizbee Integration -->
-        <meta-data
-            android:name="whisperplay"
-            android:resource="@xml/whisperplay" />
-        <!-- [END] Vizbee Integration -->
 
     </application>
 
