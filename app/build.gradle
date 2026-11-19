@@ -20,6 +20,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
@@ -89,11 +90,11 @@ dependencies {
     // --------------------------
 
     // Vizbee - Fire TV SDK
-    firetvImplementation 'tv.vizbee:firetv-receiver-sdk:4.3.1'
+    firetvImplementation 'tv.vizbee:firetv-receiver-sdk:4.3.5'
     // Vizbee - Android TV SDK
     androidtvImplementation 'tv.vizbee:androidtv-receiver-sdk:4.2.7'
     // Vizbee - Receiver HomeSSO SDK
-    implementation "tv.vizbee:receiver-homesso-sdk:1.0.8"
+    implementation "tv.vizbee:receiver-homesso-sdk:1.0.9"
 
     // --------------------------
     // [END] Vizbee Integration
