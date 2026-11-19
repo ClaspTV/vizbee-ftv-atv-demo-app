@@ -7,7 +7,7 @@ object VideoCatalog {
     const val TEARS_OF_STEEL = "tears"
     const val AKAMAI_LIVE_STREAM = "akamai-live-stream"
     const val SINTEL = "sintel"
-    const val BIG_BUCK_BUNNY = "BIG_BUCK_BUNNY"
+    const val BIG_BUCK_BUNNY = "bigbuck"
 
     private val videoDataList = listOf(
         Video(
@@ -40,13 +40,13 @@ object VideoCatalog {
             imageRes = R.drawable.sintel_720x1024,
             isLive = true
         ),
-//        Video(
-//            title = "Big Buck Bunny",
-//            guid = BIG_BUCK_BUNNY,
-//            videoURL = "http://commondatastorage.googleapis.com/gtv-videos-bucket/big_buck_bunny_1080p.mp4",
-//            imageUrl = "https://s3.amazonaws.com/vizbee/images/demoapp/sintel.jpg",
-//            imageRes = R.drawable.bigbuckbunny_720x1024
-//        )
+        Video(
+            title = "Big Buck Bunny",
+            guid = BIG_BUCK_BUNNY,
+            videoURL = "https://playertest.longtailvideo.com/adaptive/bbbfull/bbbfull.m3u8",
+            imageUrl = "https://s3.amazonaws.com/vizbee/images/demoapp/sintel.jpg",
+            imageRes = R.drawable.bigbuckbunny_720x1024
+        )
     )
 
     val all: Map<String, Video> = videoDataList.associate { video ->
